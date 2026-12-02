@@ -109,6 +109,14 @@ class TestHooksAndManifests(unittest.TestCase):
         r_md = (REPO_ROOT / "rules" / "AGENTS.md").read_text(encoding="utf-8").strip()
         self.assertEqual(p_md, r_md)
 
+        # Verify plugin hook manifests never hardcode bare `python` without `eai`/`python3` + fail-open fallback
+        for hook_manifest in (REPO_ROOT / "hooks.json", REPO_ROOT / "hooks" / "hooks.json"):
+            raw = hook_manifest.read_text(encoding="utf-8")
+            self.assertNotIn('"command": "python ', raw, f"{hook_manifest.name} hardcodes bare python")
+            self.assertIn("eai hook", raw, f"{hook_manifest.name} missing native eai fast path")
+            self.assertIn("python3", raw, f"{hook_manifest.name} missing python3 fallback")
+            self.assertIn("exit 0", raw, f"{hook_manifest.name} missing fail-open exit 0 fallback")
+
         # Verify all 5 plugin manifests + npm launcher stay version-synced
         versions = {
             json.loads((REPO_ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))["version"],

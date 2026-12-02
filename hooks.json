@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python ./hooks/eai_hook.py antigravity",
+            "command": "eai hook antigravity || python3 ./hooks/eai_hook.py antigravity || python ./hooks/eai_hook.py antigravity || exit 0",
             "timeout": 5
           }
         ]
@@ -18,7 +18,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python ./hooks/eai_hook.py antigravity",
+            "command": "eai hook antigravity || python3 ./hooks/eai_hook.py antigravity || python ./hooks/eai_hook.py antigravity || exit 0",
             "timeout": 5
           }
         ]
@@ -27,7 +27,7 @@
     "PostInvocation": [
       {
         "type": "command",
-        "command": "python ./hooks/eai_hook.py antigravity",
+        "command": "eai hook antigravity || python3 ./hooks/eai_hook.py antigravity || python ./hooks/eai_hook.py antigravity || exit 0",
         "timeout": 5
       }
     ]
